@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>The Assignment - Real Estate Intelligence Newsletter</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet" />
+    <style type="text/tailwindcss">
+        :root {
+            --primary: #E08E55;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#E08E55", // Burnt Orange
+                    },
+                    fontFamily: {
+                        sans: ["'Inter'", "system-ui", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+                        mono: ["'JetBrains Mono'", "monospace"],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body
+    class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Sticky Top Email Bar -->
+    <div class="fixed top-0 left-0 right-0 bg-gray-900 text-white z-50 py-2.5 px-4 sm:px-6 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+            <span class="text-sm sm:text-base text-center font-medium">Get weekly real estate intelligence delivered to your inbox</span>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+                <input
+                    class="bg-gray-800 border border-gray-700 focus:ring-2 focus:ring-primary focus:border-transparent rounded-md px-3 py-1.5 text-sm text-white placeholder-gray-500 w-full sm:w-56"
+                    placeholder="Your email address" type="email" />
+                <button
+                    class="bg-primary hover:bg-primary/90 text-white font-semibold text-sm px-5 py-1.5 rounded-md whitespace-nowrap transition-colors">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-6 mt-14">
+        <nav class="flex flex-col sm:flex-row items-center justify-between mb-12 gap-6 py-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center overflow-hidden">
+                    <img alt="The Analyst" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG0bNmuN6w54Bo0qdvxv_oceeqq3W2fBLW6dn2RpNtL2w5kHswMCqr1kVhe6SJWCweW9FJjewDHiAMdF1PeuYglmrHyAGMp4-6yQpfeEjgfOa3cpxpJjb5ZgaBdiiCazMBPqoEtmNqYIwX3DYgqhk2RLDrgWngFW-T8PI5c88xHpklhu93h8nmhBdYue2KSxVik72xjP0x3_b52V-EF7zYnuoGe_j9LvRNY-QeNNJYXWCkvZq5GYOqEEyfeBIt4pihses59MRfK6So" />
+                </div>
+                <span class="text-2xl font-bold tracking-tight">The Assignment</span>
+            </div>
+            <div class="flex items-center gap-8">
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="#">Intel Brief</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="#">Payloads</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="#">Archive</a>
+                <div class="flex items-center gap-3 text-gray-500 dark:text-gray-400">
+                    <span class="text-xs bg-primary/10 text-primary px-2.5 py-1 rounded-md font-mono font-semibold">Latest: 2/17</span>
+                    <span class="material-symbols-outlined text-xl cursor-pointer hover:text-primary transition-colors">search</span>
+                </div>
+                <button
+                    class="bg-primary hover:bg-primary/90 text-white font-semibold text-sm px-6 py-2.5 rounded-lg transition-all shadow-sm hover:shadow-md">
+                    Subscribe Free
+                </button>
+                <a class="text-sm font-semibold text-gray-600 dark:text-gray-400 hover:text-primary transition-colors" href="#">PRO Access</a>
+            </div>
+        </nav>
+        <header class="py-16 mb-32">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="order-2 md:order-1 space-y-8">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs bg-primary text-white px-3 py-1.5 rounded-md font-mono font-semibold uppercase tracking-wide">NEW: Week of Feb 17</span>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="text-sm uppercase tracking-widest text-gray-500 dark:text-gray-400 font-semibold">Real Estate Intelligence for Active Agents</p>
+                        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-gray-100 leading-tight tracking-tight">
+                            Stay Ahead of Your Market Without the Noise
+                        </h1>
+                    </div>
+                    <p class="text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Weekly real estate intelligence curated from 100+ sources. Market trends, deal analysis, and ready-to-use payloads—delivered every Monday.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 max-w-lg">
+                        <input
+                            class="flex-1 px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 bg-white dark:bg-gray-800"
+                            placeholder="Your email address" type="email" />
+                        <button
+                            class="bg-primary hover:bg-primary/90 text-white font-semibold px-8 py-3 rounded-lg transition-all shadow-sm hover:shadow-md whitespace-nowrap">
+                            Get The Assignment
+                        </button>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                            <span class="material-symbols-outlined text-primary text-lg">group</span>
+                            <span class="font-medium">Join 1,200+ agents receiving weekly intel</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-500">100% free. Unsubscribe anytime. No spam, just intel.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-1.5 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:border-primary cursor-pointer transition-colors">Market Analysis</span>
+                        <span class="px-4 py-1.5 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:border-primary cursor-pointer transition-colors">Deal Intel</span>
+                        <span class="px-4 py-1.5 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:border-primary cursor-pointer transition-colors">Agent Resources</span>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 flex justify-center">
+                    <div class="w-full max-w-md aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl bg-gray-100 dark:bg-gray-800">
+                        <img alt="The Analyst reviewing market intelligence" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKit59FRLoqNnRduOu12jCGSPlSb95tc1EnE4EV_1dNagAjpMi0kkDIFLQvO4yjz2sztkcsrTaMCzB_1Fnxvhd3tIfANrk3ousvzvehriDD9z_6Un5c5GrBVVmdZcf6qSor6gmICX7ch2EJDT-8D-d3dZ_eRQv62J2Ze5VH86Gfgcr330Vhr-SO2VZ3-UHhmO3ZVTmejGDWfMn1sJnVkkER43ZAVnc63Cv9Gin9hApXyES0swklPVX2sPDkm4IDE_7jMPViFz8T9cN" />
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Dual Tier Structure -->
+        <section class="mb-32 bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-12 border border-gray-200 dark:border-gray-800">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Free Tier -->
+                <div class="space-y-6">
+                    <span class="inline-block text-sm bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300 px-4 py-2 rounded-md font-semibold uppercase tracking-wide">100% FREE</span>
+                    <h3 class="text-3xl font-bold text-gray-900 dark:text-gray-100">What's Included</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-xl mt-0.5">check_circle</span>
+                            <span class="text-gray-700 dark:text-gray-300">Weekly intelligence brief</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-xl mt-0.5">check_circle</span>
+                            <span class="text-gray-700 dark:text-gray-300">Market trend analysis</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-xl mt-0.5">check_circle</span>
+                            <span class="text-gray-700 dark:text-gray-300">Limited payload access</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- PRO Tier -->
+                <div class="space-y-6 border-l-0 md:border-l border-gray-300 dark:border-gray-700 pl-0 md:pl-12">
+                    <span class="inline-block text-sm bg-primary/10 text-primary px-4 py-2 rounded-md font-semibold uppercase tracking-wide">PRO ACCESS</span>
+                    <h3 class="text-3xl font-bold text-gray-900 dark:text-gray-100">Coming Soon</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-xl mt-0.5">check_circle</span>
+                            <span class="text-gray-700 dark:text-gray-300">Everything in Free</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-xl mt-0.5">check_circle</span>
+                            <span class="text-gray-700 dark:text-gray-300">Full Payload Library</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-xl mt-0.5">check_circle</span>
+                            <span class="text-gray-700 dark:text-gray-300">Exclusive market reports</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-xl mt-0.5">check_circle</span>
+                            <span class="text-gray-700 dark:text-gray-300">Priority intel alerts</span>
+                        </li>
+                    </ul>
+                    <a class="inline-block text-sm font-semibold text-primary hover:underline" href="#">Learn about PRO →</a>
+                </div>
+            </div>
+        </section>
+        <!-- Product Cards Section -->
+        <section class="mb-32">
+            <h2 class="text-4xl lg:text-5xl font-bold text-center text-gray-900 dark:text-gray-100 mb-16">What's In Your Assignment?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Weekly Intelligence Brief -->
+                <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-8 hover:shadow-lg transition-all">
+                    <span class="material-symbols-outlined text-5xl text-primary mb-4 block">article</span>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-3">Weekly Intelligence Brief</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">5-min market summary curated from 100+ sources every Monday</p>
+                    <a class="inline-flex items-center text-sm font-semibold text-primary hover:underline" href="#this-weeks-assignment">
+                        Learn more <span class="ml-1">→</span>
+                    </a>
+                </div>
+                <!-- Card 2: Mission Payloads -->
+                <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-8 hover:shadow-lg transition-all">
+                    <span class="material-symbols-outlined text-5xl text-primary mb-4 block">download</span>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-3">Mission Payloads</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">Ready-to-use templates, scripts, and market reports</p>
+                    <a class="inline-flex items-center text-sm font-semibold text-primary hover:underline" href="#payloads">
+                        Learn more <span class="ml-1">→</span>
+                    </a>
+                </div>
+                <!-- Card 3: Surveillance Reports -->
+                <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-8 hover:shadow-lg transition-all">
+                    <span class="material-symbols-outlined text-5xl text-primary mb-4 block">monitoring</span>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-3">Surveillance Reports</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">Deep-dive analysis on market trends and opportunities</p>
+                    <a class="inline-flex items-center text-sm font-semibold text-primary hover:underline" href="#this-weeks-assignment">
+                        Learn more <span class="ml-1">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- How It Works Section -->
+        <section class="mb-32 bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-16 border border-gray-200 dark:border-gray-800">
+            <h2 class="text-4xl font-bold text-center text-gray-900 dark:text-gray-100 mb-20">Your Intelligence Pipeline</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+                <!-- Step 1: Monitor -->
+                <div class="text-center space-y-6">
+                    <div class="flex justify-center">
+                        <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                            <span class="text-2xl font-mono font-bold text-primary">01</span>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined text-5xl text-primary">radar</span>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100">We Monitor 100+ Sources</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">MLS data, market reports, industry news, agent forums—we track it all</p>
+                </div>
+                <!-- Step 2: Analyze -->
+                <div class="text-center space-y-6">
+                    <div class="flex justify-center">
+                        <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                            <span class="text-2xl font-mono font-bold text-primary">02</span>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined text-5xl text-primary">analytics</span>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Our Analysts Filter the Noise</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">Remove fluff, bias, and sales pitches. Only actionable intelligence makes the cut</p>
+                </div>
+                <!-- Step 3: Deploy -->
+                <div class="text-center space-y-6">
+                    <div class="flex justify-center">
+                        <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                            <span class="text-2xl font-mono font-bold text-primary">03</span>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined text-5xl text-primary">send</span>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100">You Get Mission-Ready Intel</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">Every Monday: brief, payloads, and insights you can use immediately</p>
+                </div>
+            </div>
+        </section>
+        <div class="mb-16" id="this-weeks-assignment">
+            <h2 class="text-4xl font-bold text-center text-gray-900 dark:text-gray-100 mb-4">This Week's Assignment</h2>
+            <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+        </div>
+        <section class="mb-32">
+            <div class="bg-white dark:bg-gray-800 p-8 md:p-12 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-shadow">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="relative aspect-video bg-gray-100 dark:bg-gray-900 rounded-xl overflow-hidden">
+                        <img alt="Market intelligence visualization"
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdZ69tRNXXDuyPX9h1Vp-dXwIFtE2dY1xjIndM3TAJtNpsNoayFB6Ub6c_aaPP8JVEW4VxBEOHsIuXu0p_jWIWZYkgce32P47ioNuL4SzNEYxZHdziSZehPw440ViRB77NpyXkHRibqnieevAGs9cuLNz-eUC1NHdHglY_1ngnNGSLSOb5vaMykkc_YpngutOoMyFtNMcCRoDu8LMpI2hMap7fDDbv4cUCExV4Hs7RPTFx9s0oeJ-RQ-9ZKo6tvRvA8XyWPqy8eQAU" />
+                    </div>
+                    <div class="flex flex-col justify-center space-y-5">
+                        <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400 font-mono">
+                            <span class="text-primary font-semibold">#023</span>
+                            <span>•</span>
+                            <span>February 17, 2026</span>
+                            <span>•</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h3 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-gray-100 leading-tight">The Spring Market Surge: 3 Opportunities Hiding in Plain Sight</h3>
+                        <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+                            This week we analyze the early spring inventory trends and identify three overlooked opportunities in the current market. Plus: conversation scripts you can use this week.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-3 py-1.5 bg-gray-100 dark:bg-gray-700 rounded-md font-semibold text-gray-700 dark:text-gray-300">Market Trends</span>
+                            <span class="text-xs px-3 py-1.5 bg-gray-100 dark:bg-gray-700 rounded-md font-semibold text-gray-700 dark:text-gray-300">Listing Strategy</span>
+                        </div>
+                        <div>
+                            <button class="bg-primary hover:bg-primary/90 text-white font-semibold px-6 py-3 rounded-lg transition-all shadow-sm hover:shadow-md">
+                                Read More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Social Proof Section -->
+        <section class="mb-32 bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-16 border border-gray-200 dark:border-gray-800">
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-primary mb-3">1,200+</div>
+                    <div class="text-gray-600 dark:text-gray-400">Agents Receiving Weekly Intelligence</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-primary mb-3">47</div>
+                    <div class="text-gray-600 dark:text-gray-400">Markets Covered Across North America</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-primary mb-3">4.9★</div>
+                    <div class="text-gray-600 dark:text-gray-400">From Subscriber Feedback</div>
+                </div>
+            </div>
+            <!-- Testimonials -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-800 overflow-hidden">
+                            <img alt="Agent avatar" class="w-full h-full object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX5kJ8WK6R4Zwik_15-cQjrewm7riPNDyZjaMb6ml7RE5Lrlbp8M9atKdN_JYJFCD-35UW09xlcI_t-b9g9LO0GL2aCl0XRiVWg4BaGKM_Li4UUvA0cTMagn0ZoAvoscEvrsvpzucfHHlHccr86RlH8ADBEVfFEOSa2_sjzSj4LJhUEd-q-Mz3xSkG5kfwQHkkQ3q6tuX5r6C1NR5Fbkw7kt4gvxdjvVfnw-6yCOcJcRt4iek_CaHMguPNS8A9EgFT4o_pPmlNndD3" />
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-900 dark:text-gray-100">Sarah K.</div>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">Realtor - Phoenix, AZ</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">"This is the only newsletter I actually read every week. The payloads alone are worth it."</p>
+                </div>
+                <div class="bg-white dark:bg-gray-900 p-6 rounded-xl sketch-border border-gray-300 dark:border-gray-600">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-800 overflow-hidden">
+                            <img alt="Agent avatar" class="w-full h-full object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG0bNmuN6w54Bo0qdvxv_oceeqq3W2fBLW6dn2RpNtL2w5kHswMCqr1kVhe6SJWCweW9FJjewDHiAMdF1PeuYglmrHyAGMp4-6yQpfeEjgfOa3cpxpJjb5ZgaBdiiCazMBPqoEtmNqYIwX3DYgqhk2RLDrgWngFW-T8PI5c88xHpklhu93h8nmhBdYue2KSxVik72xjP0x3_b52V-EF7zYnuoGe_j9LvRNY-QeNNJYXWCkvZq5GYOqEEyfeBIt4pihses59MRfK6So" />
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-900 dark:text-gray-100">Marcus T.</div>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">Broker - Austin, TX</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">"Finally, market intel that doesn't waste my time. Straight to the point and actually useful."</p>
+                </div>
+                <div class="bg-white dark:bg-gray-900 p-6 rounded-xl sketch-border border-gray-300 dark:border-gray-600">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-800 overflow-hidden">
+                            <img alt="Agent avatar" class="w-full h-full object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoP8NGHGhpUMhgwM1cUkEncUHKOssDsPIXS_M3eG-SnwBA3wAx5nzpe2lCGNFsQ-HMX7k9hdcUSOinZ9rDdMNm2QUqTdzQ91dBxCSUl8R7ZsgGZmZ77wkQJy3Ie7m1ev6Z-qJbrWUm_ssbHf8fnPtWGzttj5IFCf9s-ss0aWVuTQekDLZpyhovlcqO33rBSf70XP4URUqloRAI2uPynTsV7E0DOjALnmVze4DEzrSCEZK7TYnDIjhsZnzAqQN8tNFAGfEOgxu0lpqW" />
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-900 dark:text-gray-100">Jennifer L.</div>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">Team Lead - Seattle, WA</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">"I forward this to my entire team every Monday. It's become our weekly strategy session starter."</p>
+                </div>
+            </div>
+        </section>
+        <div class="mb-16" id="payloads">
+            <h2 class="text-4xl font-bold text-center text-gray-900 dark:text-gray-100 mb-4">Featured Intel</h2>
+            <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+        </div>
+        <!-- Section 1: Mission Payloads -->
+        <section class="mb-32">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="aspect-video bg-gray-100 dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                    <img alt="Payload library mockup" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsjfHxUWDnnRAywaNkiAuUvLbvqYWbTqiJGc_qihBMj7Z4-7XttY_YJncZ8uZaO6GKBpsv3oiakuN6bvVI75iFed-BXW0w-Ry9bNuVzVts6-S6GvWrhuYMDjtJserUBnufMKzCMZ-vZaHw2ql1uYsz0yobSryTdH-6KtRc8Oim5eYN4Hngm2RJ2C0cphU2_2BvmbsCnPDyoHii2bLZjvvNrzo4vQY3qTiyhjH29rSTXGNO8lQ0nX-MwMi2msYoAgeR5ztysCj-qUGb" />
+                </div>
+                <div class="space-y-8">
+                    <h3 class="text-4xl font-bold text-gray-900 dark:text-gray-100">Mission Payloads: Ready-to-Deploy Resources</h3>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Every assignment includes downloadable payloads—templates, scripts, market reports—designed to save you hours of prep work.
+                    </p>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-2xl">campaign</span>
+                            <div>
+                                <div class="font-bold text-gray-900 dark:text-gray-100">Social Media Templates</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Ready-to-post content for Instagram, Facebook, and LinkedIn</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-2xl">slideshow</span>
+                            <div>
+                                <div class="font-bold text-gray-900 dark:text-gray-100">Listing Presentation Decks</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Professional slides customized for your market</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-2xl">assessment</span>
+                            <div>
+                                <div class="font-bold text-gray-900 dark:text-gray-100">Market Analysis Reports</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Data-driven reports you can share with clients</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Section 2: The Logging Protocol -->
+        <section class="mb-32">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8 order-2 md:order-1">
+                    <h3 class="font-display text-4xl text-gray-900 dark:text-gray-100">The Logging Protocol: How We Gather Intel</h3>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Transparency matters. See exactly how we source, verify, and curate every piece of intelligence that reaches your inbox.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                <span class="font-bold text-primary text-sm">1</span>
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 dark:text-gray-100">100+ Sources Monitored Daily</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">MLS feeds, industry publications, market data providers, agent networks</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                <span class="font-bold text-primary text-sm">2</span>
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 dark:text-gray-100">3-Analyst Review Process</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Every insight passes through multiple analysts before publication</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                <span class="font-bold text-primary text-sm">3</span>
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 dark:text-gray-100">Fact-Checking Against Primary Data</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Cross-reference with official MLS data and public records</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                <span class="font-bold text-primary text-sm">4</span>
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 dark:text-gray-100">Bias Removal Protocol</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Strip vendor pitches, emotional language, and unverified claims</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="aspect-video bg-gray-100 dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg order-1 md:order-2">
+                    <img alt="Intelligence gathering process" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdZ69tRNXXDuyPX9h1Vp-dXwIFtE2dY1xjIndM3TAJtNpsNoayFB6Ub6c_aaPP8JVEW4VxBEOHsIuXu0p_jWIWZYkgce32P47ioNuL4SzNEYxZHdziSZehPw440ViRB77NpyXkHRibqnieevAGs9cuLNz-eUC1NHdHglY_1ngnNGSLSOb5vaMykkc_YpngutOoMyFtNMcCRoDu8LMpI2hMap7fDDbv4cUCExV4Hs7RPTFx9s0oeJ-RQ-9ZKo6tvRvA8XyWPqy8eQAU" />
+                </div>
+            </div>
+        </section>
+        <!-- Section 3: The Analyst -->
+        <section class="mb-32">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="aspect-square bg-gray-100 dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                    <img alt="The Analyst character" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX5kJ8WK6R4Zwik_15-cQjrewm7riPNDyZjaMb6ml7RE5Lrlbp8M9atKdN_JYJFCD-35UW09xlcI_t-b9g9LO0GL2aCl0XRiVWg4BaGKM_Li4UUvA0cTMagn0ZoAvoscEvrsvpzucfHHlHccr86RlH8ADBEVfFEOSa2_sjzSj4LJhUEd-q-Mz3xSkG5kfwQHkkQ3q6tuX5r6C1NR5Fbkw7kt4gvxdjvVfnw-6yCOcJcRt4iek_CaHMguPNS8A9EgFT4o_pPmlNndD3" />
+                </div>
+                <div class="space-y-8">
+                    <h3 class="text-4xl font-bold text-gray-900 dark:text-gray-100">Meet The Analyst</h3>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Your intel officer. Every week, The Analyst reviews thousands of data points to deliver the signals you need—without the noise.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-xl">verified</span>
+                            <span class="font-body text-gray-700 dark:text-gray-300">Former broker with 15 years experience</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-xl">school</span>
+                            <span class="font-body text-gray-700 dark:text-gray-300">Data scientist background</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-xl">target</span>
+                            <span class="font-body text-gray-700 dark:text-gray-300">Mission: Help agents work smarter, not harder</span>
+                        </div>
+                    </div>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 italic font-medium">
+                        "I built this because I was tired of drowning in useless emails. Real estate agents deserve better intel."
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- Final Conversion Section -->
+        <section class="mb-32 bg-gray-900 text-white rounded-2xl p-16 md:p-20 text-center">
+            <h2 class="text-4xl lg:text-5xl font-bold mb-6">Join 1,200+ Agents Receiving The Assignment</h2>
+            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Get weekly real estate intelligence delivered every Monday. Plus instant access to our Payload Library.
+            </p>
+            <div class="max-w-lg mx-auto mb-8">
+                <div class="bg-gray-800 p-2 pr-2 pl-4 rounded-xl flex flex-col sm:flex-row items-center gap-3 shadow-sm">
+                    <input
+                        class="bg-gray-800 border border-gray-700 focus:ring-2 focus:ring-primary focus:border-transparent rounded-lg flex-grow w-full text-white placeholder-gray-400 text-base px-4 py-3.5"
+                        placeholder="Your email address" type="email" />
+                    <button
+                        class="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white font-semibold text-base px-8 py-3.5 rounded-lg shadow-sm hover:shadow-md transition-all">
+                        Get My First Assignment
+                    </button>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-gray-400">
+                <div class="flex items-center gap-2">
+                    <span class="text-green-400">✓</span>
+                    <span>100% free forever</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-green-400">✓</span>
+                    <span>Unsubscribe anytime</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-green-400">✓</span>
+                    <span>No spam, no sales pitches</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-green-400">✓</span>
+                    <span>Just actionable intel</span>
+                </div>
+            </div>
+        </section>
+        <footer class="pt-16 border-t border-gray-200 dark:border-gray-800">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-8">
+                <div class="flex gap-6 max-w-xl">
+                    <div
+                        class="w-20 h-20 flex-shrink-0 bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden">
+                        <img alt="The Assignment Logo" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX5kJ8WK6R4Zwik_15-cQjrewm7riPNDyZjaMb6ml7RE5Lrlbp8M9atKdN_JYJFCD-35UW09xlcI_t-b9g9LO0GL2aCl0XRiVWg4BaGKM_Li4UUvA0cTMagn0ZoAvoscEvrsvpzucfHHlHccr86RlH8ADBEVfFEOSa2_sjzSj4LJhUEd-q-Mz3xSkG5kfwQHkkQ3q6tuX5r6C1NR5Fbkw7kt4gvxdjvVfnw-6yCOcJcRt4iek_CaHMguPNS8A9EgFT4o_pPmlNndD3" />
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">About The Assignment</h3>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                            The Assignment is a weekly real estate intelligence newsletter for active agents. We curate market insights, analyze trends, and deliver ready-to-use resources—so you can focus on what matters: serving your clients and closing deals.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <a class="w-11 h-11 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:text-primary hover:border-primary transition-all bg-white dark:bg-gray-800"
+                        href="#">
+                        <i class="material-symbols-outlined">flutter_dash</i>
+                    </a>
+                    <a class="w-11 h-11 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:text-primary hover:border-primary transition-all bg-white dark:bg-gray-800"
+                        href="#">
+                        <span class="material-symbols-outlined">mail</span>
+                    </a>
+                    <a class="w-11 h-11 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:text-primary hover:border-primary transition-all bg-white dark:bg-gray-800"
+                        href="#">
+                        <span class="material-symbols-outlined">rss_feed</span>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-16 text-center text-sm text-gray-500 dark:text-gray-500">
+                © 2026 The Assignment. Built for active agents.
+            </div>
+        </footer>
+    </div>
+
+</body>
+
+</html>
